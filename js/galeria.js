@@ -1,0 +1,147 @@
+
+(() => {
+  function activarArrastreDesktop(track) {
+    const esDesktop = window.matchMedia(
+      "(min-width: 961px) and (hover: hover) and (pointer: fine)"
+    );
+
+    if (!esDesktop.matches) return;
+
+    let presionado = false;
+    let arrastrando = false;
+    let posicionInicialX = 0;
+    let scrollInicial = 0;
+    let cancelarClick = false;
+
+    track.style.cursor = "grab";
+
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+
+      presionado = true;
+      arrastrando = false;
+      cancelarClick = false;
+
+      posicionInicialX = e.clientX;
+      scrollInicial = track.scrollLeft;
+
+      track.setPointerCapture(e.pointerId);
+      track.classList.add("is-dragging");
+    });
+
+    track.addEventListener("pointermove", (e) => {
+      if (!presionado) return;
+
+      const desplazamiento = e.clientX - posicionInicialX;
+
+      if (Math.abs(desplazamiento) > 4) {
+        arrastrando = true;
+      }
+
+      if (arrastrando) {
+        e.preventDefault();
+        track.scrollLeft = scrollInicial - desplazamiento;
+      }
+    });
+
+    function finalizarArrastre() {
+      if (!presionado) return;
+
+      presionado = false;
+      track.classList.remove("is-dragging");
+
+      if (arrastrando) {
+        cancelarClick = true;
+      }
+
+      arrastrando = false;
+    }
+
+    track.addEventListener("pointerup", finalizarArrastre);
+    track.addEventListener("pointercancel", finalizarArrastre);
+    track.addEventListener("lostpointercapture", finalizarArrastre);
+
+    track.addEventListener(
+      "click",
+      (e) => {
+        if (cancelarClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          cancelarClick = false;
+        }
+      },
+      true
+    );
+
+    track.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+    });
+  }
+
+  function crearGaleria(contenedor) {
+    const categoria = contenedor.dataset.categoria || "";
+    const excluir = contenedor.dataset.excluir || "";
+    const track = contenedor.querySelector("[data-galeria-track]");
+
+    if (!track || track.dataset.galeriaInicializada === "true") return;
+
+    track.dataset.galeriaInicializada = "true";
+
+    let productos = PRODUCTOS.filter((p) => p.categoria === categoria);
+
+    if (excluir) {
+      productos = productos.filter((p) => p.id !== excluir);
+    }
+
+    if (productos.length === 0) {
+      contenedor.style.display = "none";
+      return;
+    }
+
+    productos.forEach((p) => {
+      const card = document.createElement("a");
+      card.className = "galeria-relacionados-card";
+      card.href = p.url;
+
+      const img = document.createElement("img");
+      img.className = "galeria-relacionados-img";
+      img.src = p.imagenes[0];
+      img.alt = p.titulo;
+      img.loading = "lazy";
+      img.draggable = false;
+
+      const subtitulo = document.createElement("span");
+      subtitulo.className = "galeria-relacionados-subtitulo";
+      subtitulo.textContent = p.categoria;
+
+      const titulo = document.createElement("span");
+      titulo.className = "galeria-relacionados-nombre";
+      titulo.textContent = p.titulo;
+
+      const precio = document.createElement("span");
+      precio.className = "galeria-relacionados-precio";
+      precio.textContent = p.precio;
+
+      card.appendChild(img);
+      card.appendChild(subtitulo);
+      card.appendChild(titulo);
+      card.appendChild(precio);
+
+      track.appendChild(card);
+    });
+
+    activarArrastreDesktop(track);
+  }
+
+  function initGalerias() {
+    document.querySelectorAll("[data-galeria]").forEach(crearGaleria);
+  }
+
+  document.addEventListener("includes:ready", initGalerias);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGalerias);
+  } else {
+    initGalerias();
+  }
+})();

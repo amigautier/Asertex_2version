@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asertex</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <div data-include="includes/header.html"></div>
+
+  <!-- Main -->
+  <main>
+
+    <!--Banner Orbita-->
+    <section class="hero">
+
+      <!-- Imagen de fondo: mujer -->
+      <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
+
+      <!-- Texto principal -->
+      <section class="intro">
+        <p class="eyebrow">DESCUBRE NUESTRAS COLECCIONES</p>
+        <h1>Seguridad <em>Industrial</em></h1>
+        <p class="intro-description">
+          Una experiencia sensorial. Seis piezas extraordinarias.
+        </p>
+      </section>
+
+      <!-- Órbita de productos -->
+      <section class="orbit" id="orbit">
+
+        <div class="orbit-ring"></div>
+
+        <button class="product" data-index="0" data-name="Extintores"
+          data-description="Luminosidad y cuidado en perfecta armonía." data-link="#radiance">
+          <div class="product-image">
+            <img src="images/banner/productos/extintores.webp" alt="Extintores" draggable="false">
+          </div>
+          <span class="product-label">Extintores</span>
+        </button>
+
+        <button class="product" data-index="1" data-name="Dotación"
+          data-description="Hidratación delicada, textura aterciopelada." data-link="#velvet">
+          <div class="product-image">
+            <img src="images/banner/productos/dotacion.webp" alt="Dotación" draggable="false">
+          </div>
+          <span class="product-label">Dotación</span>
+        </button>
+
+        <button class="product" data-index="2" data-name="EPP"
+          data-description="Un ritual de belleza con un acabado sublime." data-link="#elixir">
+          <div class="product-image">
+            <img src="images/banner/productos/epp.webp" alt="EPP" draggable="false">
+          </div>
+          <span class="product-label">EPP</span>
+        </button>
+
+        <button class="product" data-index="3" data-name="Primeros Auxilios"
+          data-description="La esencia de una piel suave y luminosa." data-link="#silk">
+          <div class="product-image">
+            <img src="images/banner/productos/primeros-auxilios.webp" alt="Primeros Auxilios" draggable="false">
+          </div>
+          <span class="product-label">Primeros Auxilios</span>
+        </button>
+
+      </section>
+
+      <!-- Información del producto seleccionado -->
+      <section class="product-info">
+
+        <h2 id="productTitle"></h2>
+
+        <p id="productDescription">
+        </p>
+
+      </section>
+
+      <!-- Flechas -->
+      <nav class="controls" aria-label="Navegar productos">
+        <button id="prevButton" class="arrow" aria-label="Anterior">
+          &#8592;
+        </button>
+
+        <button id="nextButton" class="arrow" aria-label="Siguiente">
+          &#8594;
+        </button>
+      </nav>
+
+      <!-- Indicadores inferiores -->
+      <nav class="pagination" id="pagination" aria-label="Seleccionar producto">
+        <button class="dot active" aria-label="Producto 1"></button>
+        <button class="dot" aria-label="Producto 2"></button>
+        <button class="dot" aria-label="Producto 3"></button>
+        <button class="dot" aria-label="Producto 4"></button>
+      </nav>
+
+    </section>
+  </main>
+
+
+  <!-- Js-->
+
+  <script src="js/productos.js" defer></script>
+  <script src="js/includes.js" defer></script>
+  <script src="js/header.js" defer></script>
+  <script src="js/buscador.js" defer></script>
+  <script src="js/banner_orbita.js" defer></script>
+
+</body>
+
+</html>

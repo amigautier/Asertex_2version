@@ -1,0 +1,9 @@
+@import "./header.css";
+@import "./banner_orbita.css";
+
+
+main{
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+}
