@@ -34,6 +34,8 @@ a {
   min-width: 350px;
   height: 100%;
   height: 100vh;
+  min-height: 670px;
+  max-height: 1080px;
   overflow: hidden;
   background: #24201c;;
 }
