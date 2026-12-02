@@ -278,7 +278,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   background: rgba(23, 20, 17, 0.45);
-  color: white;
+  color: rgba(255, 255, 255, 0.45);
   font-size: 19px;
   cursor: pointer;
   pointer-events: auto;
@@ -378,6 +378,7 @@ a {
     width: 43px;
     height: 43px;
     padding-bottom: 5px;
+    color: white;
   }
 
   .arrow:hover {
