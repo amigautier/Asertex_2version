@@ -32,7 +32,7 @@ a {
   isolation: isolate;
   width: 100%;
   min-width: 350px;
-  height: clamp(670px, 100svh, 1080px);
+  height: clamp(670px, var(--hero-h, 100svh), 1080px);
   overflow: hidden;
   background: #24201c;
 }
@@ -312,6 +312,9 @@ a {
 
 /* ESCRITORIO */
 @media (min-width: 701px) {
+  .hero {
+    height: clamp(650px, var(--hero-h, 100dvh), 1080px);
+  }
 
   .hero-background {
     background-position: center 30%;
