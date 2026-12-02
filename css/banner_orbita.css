@@ -34,8 +34,7 @@ a {
   min-width: 350px;
 
   /* Altura real del área visible del navegador */
-  height: 100vh;
-  height: 100svh;
+  height: var(--altura-inicial-hero, 100svh);
 
   /* Evitar que las restricciones fuercen otra altura */
   min-height: 0;
