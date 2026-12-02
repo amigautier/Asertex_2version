@@ -1,4 +1,3 @@
-
 (() => {
   function activarArrastreDesktop(track) {
     const esDesktop = window.matchMedia(
@@ -7,8 +6,11 @@
 
     if (!esDesktop.matches) return;
 
+    const UMBRAL = 5;
+
     let presionado = false;
     let arrastrando = false;
+    let idPuntero = null;
     let posicionInicialX = 0;
     let scrollInicial = 0;
     let cancelarClick = false;
@@ -21,21 +23,28 @@
       presionado = true;
       arrastrando = false;
       cancelarClick = false;
+      idPuntero = e.pointerId;
 
       posicionInicialX = e.clientX;
       scrollInicial = track.scrollLeft;
 
-      track.setPointerCapture(e.pointerId);
-      track.classList.add("is-dragging");
+      /* No se captura el puntero aquí: si se hiciera, el click
+         dejaría de llegar a la tarjeta (<a>) y el link no navegaría. */
     });
 
     track.addEventListener("pointermove", (e) => {
-      if (!presionado) return;
+      if (!presionado || e.pointerId !== idPuntero) return;
 
       const desplazamiento = e.clientX - posicionInicialX;
 
-      if (Math.abs(desplazamiento) > 4) {
+      if (!arrastrando && Math.abs(desplazamiento) > UMBRAL) {
         arrastrando = true;
+        track.classList.add("is-dragging");
+
+        /* Solo al empezar a arrastrar se captura el puntero */
+        try {
+          track.setPointerCapture(e.pointerId);
+        } catch (_) {}
       }
 
       if (arrastrando) {
@@ -52,9 +61,15 @@
 
       if (arrastrando) {
         cancelarClick = true;
+
+        /* Si no llega ningún click, se libera el bloqueo */
+        window.setTimeout(() => {
+          cancelarClick = false;
+        }, 0);
       }
 
       arrastrando = false;
+      idPuntero = null;
     }
 
     track.addEventListener("pointerup", finalizarArrastre);

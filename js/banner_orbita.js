@@ -1,3 +1,4 @@
+
 const orbit = document.getElementById("orbit");
 const products = [...document.querySelectorAll(".product")];
 const dots = [...document.querySelectorAll(".dot")];
@@ -16,15 +17,22 @@ let currentRotation = 0;
 let targetRotation = 0;
 let animationFrame = null;
 
+let pointerDown = false;
 let dragging = false;
 let moved = false;
+
+let pointerId = null;
 let startX = 0;
 let lastX = 0;
 let lastTime = 0;
 let dragVelocity = 0;
+
 let wheelLocked = false;
-let clickSuppressed = false;
+let suppressClick = false;
+let snapAfterInertia = false;
 let infoTimer = null;
+
+const DRAG_THRESHOLD = 8;
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -37,26 +45,32 @@ function shortestAngle(from, to) {
   );
 }
 
+/* Renderizar órbita */
+
 function renderOrbit(isFinalizing = false) {
   const width = orbit.clientWidth;
   const height = orbit.clientHeight;
   const mobile = width <= 700;
 
   const radiusX = Math.min(
-    width * (mobile ? 0.34 : 0.34),
+    width * 0.34,
     mobile ? 210 : 440
   );
 
   const radiusY = height * (mobile ? 0.06 : 0.12);
-  const centerY = height * (mobile ? 0.56 : 0.56) + (mobile ? 0 : 15);
+
+  const centerY =
+    height * 0.56 + (mobile ? 0 : 15);
 
   const ring = orbit.querySelector(".orbit-ring");
+
   if (ring) {
     ring.style.top = `${(centerY / height) * 100}%`;
   }
 
   products.forEach((product, index) => {
     const angle = index * step + currentRotation;
+
     const sin = Math.sin(angle);
     const cos = Math.cos(angle);
 
@@ -65,14 +79,13 @@ function renderOrbit(isFinalizing = false) {
     let x = sin * radiusX;
     let y = cos * radiusY;
 
-    // Redondeo de coordenadas exactas al terminar la animación para eliminar el desenfoque por subpíxeles
     if (isFinalizing) {
       x = Math.round(x);
       y = Math.round(y);
     }
 
-    // Curva exponencial en móvil: solo el de adelante crece fuerte, los de atrás se quedan pequeños
     const mobileCurve = Math.pow(depth, 2.2);
+
     const scale = mobile
       ? 0.45 + mobileCurve * 0.90
       : 0.57 + depth * 0.60;
@@ -90,12 +103,21 @@ function renderOrbit(isFinalizing = false) {
       `scale(${scale})`;
 
     product.classList.toggle("active", index === activeIndex);
-    product.setAttribute("aria-pressed", String(index === activeIndex));
+
+    product.setAttribute(
+      "aria-pressed",
+      String(index === activeIndex)
+    );
   });
 }
 
+/* Animación */
+
 function animate() {
-  const difference = shortestAngle(currentRotation, targetRotation);
+  const difference = shortestAngle(
+    currentRotation,
+    targetRotation
+  );
 
   currentRotation += difference * 0.12;
 
@@ -103,12 +125,33 @@ function animate() {
     currentRotation = targetRotation;
     animationFrame = null;
 
-    // Renderizado final aplicando el redondeo a píxeles enteros
     renderOrbit(true);
+
+    // Cuando termina la inercia, ajustar a la card más cercana.
+    if (snapAfterInertia) {
+      snapAfterInertia = false;
+
+      let bestIndex = 0;
+      let bestDepth = -Infinity;
+
+      products.forEach((product, index) => {
+        const angle = index * step + currentRotation;
+        const depth = Math.cos(angle);
+
+        if (depth > bestDepth) {
+          bestDepth = depth;
+          bestIndex = index;
+        }
+      });
+
+      goToProduct(bestIndex);
+    }
+
     return;
   }
 
   renderOrbit(false);
+
   animationFrame = requestAnimationFrame(animate);
 }
 
@@ -118,13 +161,25 @@ function startAnimation() {
   }
 }
 
+function stopAnimation() {
+  if (animationFrame !== null) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+}
+
+/* Selección de productos */
+
 function goToProduct(index) {
   activeIndex = (index + total) % total;
+
   targetRotation = -activeIndex * step;
 
   updateProductInfo();
   startAnimation();
 }
+
+/* Actualizar información */
 
 function updateProductInfo() {
   const product = products[activeIndex];
@@ -157,6 +212,8 @@ function updateProductInfo() {
   });
 }
 
+/* Navegación de las flechas */
+
 prevButton.addEventListener("click", () => {
   goToProduct(activeIndex - 1);
 });
@@ -165,107 +222,178 @@ nextButton.addEventListener("click", () => {
   goToProduct(activeIndex + 1);
 });
 
+/* Navegación de indicadores */
+
 dots.forEach((dot, index) => {
   dot.addEventListener("click", () => {
     goToProduct(index);
   });
 });
 
-products.forEach((product, index) => {
-  product.addEventListener("click", () => {
-    if (clickSuppressed) return;
-    goToProduct(index);
+/* Navegación de las cards mediante JavaScript */
+
+products.forEach((product) => {
+
+  product.addEventListener("click", (event) => {
+
+    // Si el clic procede de un arrastre, no navegar.
+    if (suppressClick) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
+    const link = product.dataset.link;
+
+    if (!link) {
+      console.warn(
+        "La card no tiene un destino configurado:",
+        product.dataset.name
+      );
+      return;
+    }
+
+    event.preventDefault();
+
+    window.location.assign(link);
+
   });
+
 });
 
-orbit.addEventListener("pointerdown", (event) => {
-  if (event.target.closest(".controls, .pagination")) return;
-  if (event.pointerType === "mouse" && event.button !== 0) return;
+/* Inicio de interacción del puntero */
 
-  dragging = true;
+orbit.addEventListener("pointerdown", (event) => {
+
+  if (event.target.closest(".controls, .pagination")) {
+    return;
+  }
+
+  if (event.pointerType === "mouse" && event.button !== 0) {
+    return;
+  }
+
+  if (pointerDown) return;
+
+  pointerDown = true;
+  dragging = false;
   moved = false;
+
+  pointerId = event.pointerId;
+
   startX = event.clientX;
   lastX = event.clientX;
   lastTime = performance.now();
+
   dragVelocity = 0;
 
-  orbit.classList.add("dragging");
+  snapAfterInertia = false;
 
-  if (animationFrame !== null) {
-    cancelAnimationFrame(animationFrame);
-    animationFrame = null;
-  }
-
-  targetRotation = currentRotation;
-
-  try {
-    orbit.setPointerCapture(event.pointerId);
-  } catch (error) {}
 });
 
-orbit.addEventListener("pointermove", (event) => {
-  if (!dragging) return;
+/* Movimiento: solo gira cuando supera el umbral */
 
-  const now = performance.now();
-  const dx = event.clientX - lastX;
-  const totalDx = event.clientX - startX;
-  const dt = Math.max(now - lastTime, 1);
+document.addEventListener("pointermove", (event) => {
 
-  if (Math.abs(totalDx) > 6) {
-    moved = true;
+  if (!pointerDown || event.pointerId !== pointerId) {
+    return;
   }
 
+  const totalDx = event.clientX - startX;
+
+  // Un clic normal no inicia el movimiento.
+  if (!dragging) {
+
+    if (Math.abs(totalDx) < DRAG_THRESHOLD) {
+      return;
+    }
+
+    dragging = true;
+    moved = true;
+
+    // Detener cualquier animación anterior al comenzar
+    // un arrastre real.
+    stopAnimation();
+
+    targetRotation = currentRotation;
+
+    orbit.classList.add("dragging");
+  }
+
+  const now = performance.now();
+
+  const dx = event.clientX - lastX;
+  const dt = Math.max(now - lastTime, 1);
+
   currentRotation += dx * 0.006;
+
   targetRotation = currentRotation;
+
   dragVelocity = dx / dt;
 
   lastX = event.clientX;
   lastTime = now;
 
   renderOrbit(false);
-});
 
-function finishDrag() {
-  if (!dragging) return;
+  if (event.cancelable) {
+    event.preventDefault();
+  }
+
+}, { passive: false });
+
+/* Finalizar arrastre */
+
+function finishDrag(event) {
+
+  if (!pointerDown || event.pointerId !== pointerId) {
+    return;
+  }
+
+  pointerDown = false;
+  pointerId = null;
+
+  const wasDragging = dragging;
 
   dragging = false;
+
   orbit.classList.remove("dragging");
 
-  if (!moved) return;
+  // Si no hubo desplazamiento, dejamos actuar al clic.
+  if (!wasDragging) {
+    return;
+  }
 
-  clickSuppressed = true;
+  // Bloquear exclusivamente el clic generado por el arrastre.
+  suppressClick = true;
 
-  targetRotation += clamp(dragVelocity * 90, -0.6, 0.6);
+  setTimeout(() => {
+    suppressClick = false;
+  }, 0);
+
+  // Inercia original.
+  targetRotation += clamp(
+    dragVelocity * 90,
+    -0.6,
+    0.6
+  );
+
+  // El ajuste final se realizará al terminar la animación.
+  snapAfterInertia = true;
+
   startAnimation();
-
-  setTimeout(() => {
-    let bestIndex = 0;
-    let bestDepth = -Infinity;
-
-    products.forEach((product, index) => {
-      const angle = index * step + currentRotation;
-      const depth = Math.cos(angle);
-
-      if (depth > bestDepth) {
-        bestDepth = depth;
-        bestIndex = index;
-      }
-    });
-
-    goToProduct(bestIndex);
-  }, 280);
-
-  setTimeout(() => {
-    clickSuppressed = false;
-  }, 100);
 }
 
-orbit.addEventListener("pointerup", finishDrag);
-orbit.addEventListener("pointercancel", finishDrag);
-orbit.addEventListener("lostpointercapture", finishDrag);
+document.addEventListener("pointerup", finishDrag);
+document.addEventListener("pointercancel", finishDrag);
+
+/* Navegación mediante teclado */
 
 document.addEventListener("keydown", (event) => {
-  if (event.target.closest("input, textarea, select, a, button")) {
+
+  if (
+    event.target.closest("input, textarea, select, a, button")
+  ) {
     return;
   }
 
@@ -276,11 +404,15 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") {
     goToProduct(activeIndex - 1);
   }
+
 });
+
+/* Navegación mediante rueda horizontal */
 
 orbit.addEventListener(
   "wheel",
   (event) => {
+
     if (
       Math.abs(event.deltaX) < Math.abs(event.deltaY) &&
       !event.shiftKey
@@ -292,16 +424,25 @@ orbit.addEventListener(
 
     wheelLocked = true;
 
-    goToProduct(activeIndex + (event.deltaX > 0 ? 1 : -1));
+    goToProduct(
+      activeIndex + (event.deltaX > 0 ? 1 : -1)
+    );
 
     setTimeout(() => {
       wheelLocked = false;
     }, 450);
+
   },
   { passive: true }
 );
 
-window.addEventListener("resize", () => renderOrbit(false));
+/* Redimensionamiento */
+
+window.addEventListener("resize", () => {
+  renderOrbit(false);
+});
+
+/* Inicialización */
 
 updateProductInfo();
 renderOrbit(true);

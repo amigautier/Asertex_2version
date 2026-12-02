@@ -1,4 +1,3 @@
-
 /* PRODUCTO - MOBILE FIRST */
 
 *,
@@ -273,6 +272,12 @@ img {
 .producto-tienda:hover .producto-tienda-flecha {
   opacity: 1;
   transform: translateX(3px);
+}
+
+/* Cursor personalizado: oculto por defecto (solo se muestra en escritorio) */
+
+.producto-cursor-scroll {
+  display: none;
 }
 
 /* Lightbox */

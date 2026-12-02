@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Productos de seguridad industrial en Asertex: extintores, dotación, EPP y primeros auxilios.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Asertex">
+    <meta property="og:title" content="Productos | Asertex">
+    <meta property="og:image" content="images/logotipo/logotipo.png">
+    <link rel="icon" type="image/png" href="images/logotipo/logotipo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/categoria.css">
+    <title>Productos | Asertex</title>
+</head>
+
+<body>
+    <div data-include="header.html"></div>
+
+    <main class="categoria">
+        <section class="cat-banner">
+            <img class="cat-banner-img" id="catBannerImg" alt="" fetchpriority="high">
+            <div class="cat-banner-overlay"></div>
+
+            <div class="cat-banner-texto">
+                <p class="cat-banner-eyebrow" id="catEyebrow">Colección</p>
+                <h1 class="cat-banner-titulo" id="catTitulo">Productos</h1>
+                <p class="cat-banner-subtitulo" id="catSubtitulo"></p>
+            </div>
+        </section>
+
+        <section class="cat-listado">
+            <div class="cat-toolbar">
+                <p class="cat-conteo" id="catConteo"></p>
+            </div>
+
+            <div class="cat-grid" id="catGrid"></div>
+
+            <div class="cat-vacio" id="catVacio" hidden>
+                <p class="cat-vacio-texto">No hay productos disponibles en esta sección por ahora.</p>
+                <a class="cat-vacio-link" href="index">Volver al inicio</a>
+            </div>
+        </section>
+    </main>
+
+    <!--JS-->
+    <script src="js/productos.js" defer></script>
+    <script src="js/categorias.js" defer></script>
+    <script src="js/includes.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/categoria.js" defer></script>
+</body>
+
+</html>
