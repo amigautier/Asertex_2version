@@ -1,4 +1,3 @@
-const hero = document.querySelector(".hero");
 const orbit = document.getElementById("orbit");
 const products = [...document.querySelectorAll(".product")];
 const dots = [...document.querySelectorAll(".dot")];
@@ -32,10 +31,7 @@ let suppressClick = false;
 let snapAfterInertia = false;
 let infoTimer = null;
 
-let lastViewportWidth = window.innerWidth;
-
 const DRAG_THRESHOLD = 8;
-const MAX_HERO_HEIGHT = 1080;
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -46,24 +42,6 @@ function shortestAngle(from, to) {
     Math.sin(to - from),
     Math.cos(to - from)
   );
-}
-
-/* Altura inicial respetando mínimos y máximos sin recalcular al ocultar barra móvil */
-
-function syncHeroHeight() {
-  if (!hero) return;
-
-  const width = window.innerWidth;
-  const isMobile = width <= 700;
-  const minHeight = isMobile ? 670 : 650;
-
-  const rawHeight = window.visualViewport
-    ? Math.round(window.visualViewport.height)
-    : window.innerHeight;
-
-  const clampedHeight = clamp(rawHeight, minHeight, MAX_HERO_HEIGHT);
-
-  hero.style.setProperty("--hero-h", `${clampedHeight}px`);
 }
 
 /* Renderizar órbita */
@@ -460,19 +438,10 @@ orbit.addEventListener(
 /* Redimensionamiento */
 
 window.addEventListener("resize", () => {
-  const currentWidth = window.innerWidth;
-  const widthChanged = Math.abs(currentWidth - lastViewportWidth) > 2;
-
-  if (widthChanged) {
-    lastViewportWidth = currentWidth;
-    syncHeroHeight();
-  }
-
   renderOrbit(false);
 });
 
 /* Inicialización */
 
-syncHeroHeight();
 updateProductInfo();
 renderOrbit(true);
