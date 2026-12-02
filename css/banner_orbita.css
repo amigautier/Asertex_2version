@@ -33,7 +33,7 @@ a {
   width: 100%;
   min-width: 350px;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   min-height: 670px;
   max-height: 1080px;
   overflow: hidden;
@@ -409,5 +409,11 @@ a {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    height: calc(var(--mobile-vh, 1svh) * 100);
   }
 }
