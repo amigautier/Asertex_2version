@@ -2,16 +2,16 @@ const PRODUCTOS = [
   {
     id: "extintor-abc-10",
     titulo: "Extintor ABC 10 lb",
-    url: "/productos/producto.html?id=extintor-abc-10",
+    url: "producto.html?id=extintor-abc-10",
     precio: "$120.000",
     categoria: "Extintores",
     icono: "extintor",
     claves: ["extintor", "abc", "10", "polvo", "contra incendio"],
     descripcion: "Extintor multipropósito para fuegos A, B y C. Ideal para hogares, oficinas y vehículos. Incluye soporte y señalización.",
     imagenes: [
-      "/productos/extintores/abc-10/1.jpg",
-      "/productos/extintores/abc-10/2.jpg",
-      "/productos/extintores/abc-10/3.jpg"
+      "images/productos/extintores/abc-10/1.jpg",
+      "images/productos/extintores/abc-10/2.jpg",
+      "images/productos/extintores/abc-10/3.jpg"
     ]
   },
   {
