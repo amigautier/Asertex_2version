@@ -1,5 +1,6 @@
 @import "./header.css";
 @import "./banner_orbita.css";
+@import "./promociones.css";
 
 main {
   max-width: 1920px;
