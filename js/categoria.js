@@ -1,3 +1,4 @@
+
 (() => {
   const params = new URLSearchParams(window.location.search);
   const slug = (params.get("cat") || "").toLowerCase();
@@ -98,9 +99,19 @@
       media.appendChild(alt);
     }
 
+    /* Categoría del producto */
+
+    const categoria = document.createElement("span");
+    categoria.className = "cat-card-categoria";
+    categoria.textContent = cat.nombre;
+
+    /* Nombre */
+
     const nombre = document.createElement("span");
     nombre.className = "cat-card-nombre";
     nombre.textContent = p.titulo;
+
+    /* Precio */
 
     const precio = document.createElement("span");
     precio.className = "cat-card-precio";
@@ -108,6 +119,7 @@
 
     card.appendChild(media);
     card.appendChild(nombre);
+    card.appendChild(categoria);
     card.appendChild(precio);
 
     grid.appendChild(card);
