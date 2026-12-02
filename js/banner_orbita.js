@@ -1,30 +1,3 @@
-/* Calcular altura inicial visible del navegador */
-
-(function () {
-
-  function establecerAlturaHero() {
-
-    const altura = window.visualViewport
-      ? window.visualViewport.height
-      : window.innerHeight;
-
-    document.documentElement.style.setProperty(
-      "--altura-inicial-hero",
-      `${Math.round(altura)}px`
-    );
-
-  }
-
-  establecerAlturaHero();
-
-  window.addEventListener("orientationchange", () => {
-    setTimeout(establecerAlturaHero, 200);
-  });
-
-})();
-
-
-
 const orbit = document.getElementById("orbit");
 const products = [...document.querySelectorAll(".product")];
 const dots = [...document.querySelectorAll(".dot")];

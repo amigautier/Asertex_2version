@@ -32,16 +32,12 @@ a {
   isolation: isolate;
   width: 100%;
   min-width: 350px;
-
-  /* Altura real del área visible del navegador */
-  height: var(--altura-inicial-hero, 100svh);
-
-  /* Evitar que las restricciones fuercen otra altura */
-  min-height: 0;
-  max-height: none;
-
+  height: 100vh;
+  height: 100svh;
+  min-height: 670px;
+  max-height: 1080px;
   overflow: hidden;
-  background: #24201c;
+  background: #24201c;;
 }
 
 .hero-background {
@@ -319,12 +315,7 @@ a {
 
 /* ESCRITORIO */
 @media (min-width: 701px) {
-  .hero {
-    min-height: 670px;
-    max-height: 1080px;
-  }
-
-  .hero-background {
+ .hero-background {
     background-position: center 30%;
   }
 
