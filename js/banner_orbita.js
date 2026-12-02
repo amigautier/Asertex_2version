@@ -446,25 +446,3 @@ window.addEventListener("resize", () => {
 
 updateProductInfo();
 renderOrbit(true);
-
-
-/* Calcular el VH real del dispositivo móvil */
-
-function updateMobileVH() {
-  if (window.innerWidth > 700) return;
-
-  const vh = window.visualViewport
-    ? window.visualViewport.height
-    : window.innerHeight;
-
-  document.documentElement.style.setProperty(
-    "--mobile-vh",
-    `${vh * 0.01}px`
-  );
-}
-
-updateMobileVH();
-
-window.visualViewport?.addEventListener("resize", updateMobileVH);
-window.addEventListener("resize", updateMobileVH);
-window.addEventListener("orientationchange", updateMobileVH);
