@@ -1,13 +1,12 @@
 @import "./header.css";
 @import "./banner_orbita.css";
 
-
-main{
-    max-width: 1920px;
-    margin-left: auto;
-    margin-right: auto;
+main {
+  max-width: 1920px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-body{
- height: 200vh;
+body {
+  height: 200vh;
 }

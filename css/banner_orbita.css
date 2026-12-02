@@ -31,9 +31,10 @@ a {
   position: relative;
   isolation: isolate;
   width: 100%;
+  min-width: 350px;
   height: 100vh;
-  height: 100svh;
-  min-height: 600px;
+  height: 100dvh;
+  min-height: 670px;
   max-height: 1080px;
   overflow: hidden;
   background: #24201c;
