@@ -112,7 +112,7 @@
       searchBtn.addEventListener("click", (e) => {
         e.preventDefault();
 
-        if (window.innerWidth <= 960) {
+        if (window.innerWidth <= 1320) {
           abrirDrawer(true);
           if (inputMobile) {
             window.setTimeout(() => inputMobile.focus(), 380);
@@ -155,7 +155,7 @@
 
       /* Cerrar si se pasa a móvil */
       window.addEventListener("resize", () => {
-        if (window.innerWidth <= 960) {
+        if (window.innerWidth <= 1320) {
           cerrarBuscadorDesktop();
         }
       });

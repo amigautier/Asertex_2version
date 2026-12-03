@@ -1,0 +1,549 @@
+/* Asertex - Contacto (mobile first) */
+
+:root {
+  --email-ink: #202b35;
+  --email-navy: #263746;
+  --email-gold: #b69a70;
+  --email-gold-light: #d8c6a8;
+  --email-paper: #ffffff;
+  --email-cream: #f8f7f4;
+  --email-muted: #777b7e;
+  --email-border: #e8e5df;
+  --email-error: #b64d4d;
+}
+
+.contact-body {
+  background: var(--email-paper);
+  color: var(--email-ink);
+}
+
+.email-page {
+  width: 100%;
+  padding: 0px 22px;
+  background: var(--email-paper);
+  color: var(--email-ink);
+  overflow: hidden;
+}
+
+.email-page * {
+  box-sizing: border-box;
+}
+
+.email-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Fotografía */
+
+.email-main {
+  display: flex;
+  flex-direction: column;
+  max-width: 1250px;
+  width: calc(100% + 44px);
+  margin: 0 -22px;
+  border: 0;
+}
+
+.email-photo {
+  display: none;
+  position: relative;
+  min-height: 340px;
+  height: 390px;
+  overflow: hidden;
+  background: #e8e6e1;
+}
+
+.email-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Formulario */
+
+.email-form-area {
+  padding: 35px 23px 38px;
+  background: transparent;
+}
+
+.email-form-heading {
+  margin-bottom: 30px;
+}
+
+.email-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--email-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.email-form-heading h2 {
+  margin: 0;
+  color: var(--email-navy);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(37px, 8vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  line-height: 1.12;
+}
+
+.email-form-heading h2 em {
+  color: var(--email-gold);
+  font-weight: 400;
+}
+
+.email-form-heading p {
+  max-width: 480px;
+  margin: 16px 0 0;
+  color: var(--email-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.email-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px 18px;
+}
+
+.email-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.email-field label {
+  margin-bottom: 9px;
+  color: var(--email-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.email-field input,
+.email-field textarea {
+  width: 100%;
+  border: 1px solid var(--email-border);
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: var(--email-ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.email-field input {
+  height: 48px;
+  padding: 0 14px;
+}
+
+.email-field textarea {
+  min-height: 130px;
+  padding: 14px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.email-field input::placeholder,
+.email-field textarea::placeholder {
+  color: #a4a4a1;
+}
+
+.email-field input:focus,
+.email-field textarea:focus {
+  border-color: var(--email-gold);
+  background: #fdfcf9;
+}
+
+.email-field input.invalid,
+.email-field textarea.invalid {
+  border-color: var(--email-error);
+}
+
+.field-error {
+  display: block;
+  min-height: 0;
+  margin-top: 5px;
+  color: var(--email-error);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.message-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#messageCounter {
+  margin-top: 7px;
+  color: #999;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.email-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Botón enviar */
+
+.email-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: 54px;
+  margin-top: 25px;
+  padding: 0 19px;
+  border: 1px solid #000;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-align: center;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.email-submit:hover {
+  border-color: #292929;
+  background: #292929;
+}
+
+.email-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.email-form-notice {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.email-form-notice.visible {
+  display: block;
+}
+
+.email-form-notice.info {
+  background: #f5f2eb;
+  color: #68583e;
+}
+
+.email-form-notice.error {
+  background: #fbefef;
+  color: var(--email-error);
+}
+
+/* Accesos de contacto */
+
+.email-contact-options {
+  max-width: 1250px;
+  margin: 10px auto 0;
+}
+
+.email-contact-intro {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.email-contact-intro h2 {
+  color: var(--email-navy);
+  font-size: 34px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.email-contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tarjetas */
+
+.email-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: auto;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #fff;
+  transition: background 0.25s ease;
+}
+
+/* Icono */
+
+.contact-icon {
+  display: flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #f4f4f4;
+  color: #202020;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.contact-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Texto */
+
+.contact-link-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.contact-link-text .contact-link-title {
+  color: #2b2c2c;
+}
+
+.contact-link-text small,
+.contact-link-text strong,
+.contact-link-title {
+  color: #202020;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.contact-link-text > span,
+.contact-link-description {
+  overflow-wrap: anywhere;
+  color: var(--email-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Flecha */
+
+.contact-link-arrow {
+  display: flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 16px;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.contact-link-arrow svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Interacción */
+
+.email-contact-link:hover {
+  border-color: transparent;
+  background: #fafafa;
+}
+
+.email-contact-link:hover .contact-icon {
+  background: #f4f4f4;
+  color: #202020;
+}
+
+.email-contact-link:hover .contact-link-arrow {
+  color: #202020;
+  transform: translateX(3px);
+}
+
+/* Mapa */
+
+.email-map-section {
+  width: calc(100% + 44px);
+  max-width: none;
+  margin: 40px -22px 0;
+}
+
+.email-map {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border: 0;
+  overflow: hidden;
+  background: var(--email-cream);
+}
+
+.email-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.7);
+}
+
+/* Tablet */
+
+@media (min-width: 650px) {
+  .email-page {
+    padding: 75px 38px 100px;
+  }
+
+  .email-main {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .email-photo {
+    height: 460px;
+  }
+
+  .email-form-area {
+    padding: 45px 42px;
+  }
+
+  .email-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .email-field-full {
+    grid-column: 1 / -1;
+  }
+
+  .email-contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 25px;
+  }
+
+  .email-contact-link {
+    padding: 16px;
+  }
+
+  .email-map-section {
+    width: calc(100% + 76px);
+    margin: 75px -38px 0;
+  }
+
+  .email-map {
+    height: 380px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .email-page {
+    padding-top: 23px;
+  }
+
+  .email-main {
+    display: grid;
+    grid-template-columns: 1fr 1.03fr;
+    align-items: stretch;
+    width: 100%;
+    min-height: 650px;
+    margin: 0 auto;
+  }
+
+  .email-photo {
+    display: block;
+    position: relative;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    margin-left: calc(-1 * max(55px, (100vw - 1250px) / 2));
+    width: calc(100% + max(55px, (100vw - 1250px) / 2));
+    overflow: hidden;
+  }
+
+  .email-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .email-form-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    height: 100%;
+    padding: 55px clamp(35px, 5vw, 75px);
+  }
+
+  .email-form-heading h2 {
+    font-size: 38px;
+  }
+
+  .email-fields {
+    row-gap: 24px;
+  }
+
+  .email-contact-options {
+    margin-top: 50px;
+  }
+
+  .email-contact-intro h2 {
+    font-size: 42px;
+    margin-bottom: 30px;
+  }
+
+  .email-contact-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 35px;
+  }
+
+  .email-contact-link {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .email-map-section {
+    width: calc(100% + 110px);
+    margin: 60px -55px 0;
+  }
+
+  .email-map {
+    height: 450px;
+  }
+}
